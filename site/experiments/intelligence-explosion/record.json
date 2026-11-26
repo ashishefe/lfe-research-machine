@@ -187,5 +187,23 @@
     "date": "2026-11-21",
     "kicker": "A critique",
     "glance": "Naam argues real-world data from OpenAI and Google put AI task length far below benchmark-based forecasts, and sees no sign runaway self-improvement is near."
+  },
+  {
+    "id": "fan-self-rewriting",
+    "approved": true,
+    "title": "Fan and co-authors: a language model edits its own weights and improves",
+    "who": "Jiajun Fan and ten co-authors, in an arXiv paper of November 2026. The first and last authors are at the University of Illinois (UIUC).",
+    "claim": "Researchers let a freely downloadable AI model change its own weights, the 27 billion numbers that determine its answers. It could see its marked practice answers and run test versions of itself. No training was used. In the best of eight sessions, its edit raised accuracy from 57.2% to 63.8% on 490 maths problems it had not seen. In a second task, the undamaged model was given a deliberately damaged copy of itself, told that some values were corrupted but not which, and partly repaired it.",
+    "kind": "An experiment. A preprint.",
+    "questions": "Can a model improve itself? Does each improvement make the next one easier?",
+    "caveats": "The abstract says accuracy “only rises” over eight sessions. As the paper's introduction says, every session started from the original model: these were separate tries, and the edits were never stacked. Three sessions submitted an edit, two of them with significant gains, and five withdrew. Four other complete sessions, under other versions of the setup, did less well; the best of them gained 1.1 points. The gain comes with fewer answers that hit the length limit before finishing (33.6% before, 26.1% after the best edit). The edit may mostly help the model finish answers it could already work out: the paper's examples point this way, but it does not show how much of the gain this explains. The setup told the model that answers were running out and suggested how to work, and the paper does not test whether a similar change made without the model's diagnosis would do as well. On a separate set of 200 maths problems, the repair took the copy from 0% to 33.0%, against 58.5% undamaged; with only its change to the block of weights it had singled out, the copy scored 55.0%. On six image tests it regained 83% of the undamaged score. Smaller models failed at both tasks. The repair comparison was like for like. The self-edit one was not: under the longer answer limit that all sizes shared, the 27B model withdrew its edit. Its successful edits came under a shorter limit that left time for more tests.",
+    "fits": "It shows single improvements, each starting from the same model. An explosion needs the improved model to be better at making the next improvement. No experiment in the paper tests that; the authors list further rounds as a future direction. One design choice worth noting: in the eight sessions, any edit the model decided to keep was tested once on practice problems it could not see, and the model then chose whether to submit it. It withdrew three times because its own tests had rejected every edit, and twice after seeing that check.",
+    "tag": "Claimed. A preprint. The authors say its main tests were fixed in advance; we know of no rerun.",
+    "link": "https://arxiv.org/abs/2611.21885",
+    "verified": true,
+    "source_read": "Version 2 of the paper read in full, apart from the reference list; the image examples skimmed. Checked by two fresh readers. Nothing re-run.",
+    "date": "2026-11-18",
+    "kicker": "An experiment",
+    "glance": "In the best of eight sessions, an open model edited its own weights and scored 6.6 points higher on new maths problems. Whether the improved model is better at improving itself is untested."
   }
 ]
