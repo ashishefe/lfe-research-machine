@@ -73,7 +73,7 @@ test('Dwarkesh card preserves its conditions and links to illustrative stories',
  assert.match(card.claim,/assuming labs do not intentionally slow down/);
  assert.match(card.tag,/88 hours[\s\S]*17 more hours[\s\S]*OpenAI researchers[\s\S]*130 billion output tokens/);
  const page=fs.readFileSync(path.join(hub,'index.html'),'utf8');
- assert.match(page,/Last updated 21 November 2026/);
+ assert.match(page,/Last updated 11 December 2026/);
  const deck=fs.readFileSync(path.join(hub,'record/index.html'),'utf8');
  assert.match(deck,/<a href="\.\.\/\.\.\/fiddling-with-asi\/#stories">stories 4 and 5 in Fiddling with ASI<\/a>/);
 });

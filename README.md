@@ -12,6 +12,8 @@ This repository also holds three companion pages:
 - **The spending puzzle** ([live](https://lfe.econforeverybody.com/experiments/spending-puzzle/), `site/experiments/spending-puzzle/`): what Anthropic's research spending can and cannot tell us about whether AI is speeding up its own research.
 - **Fiddling with ASI** ([live](https://lfe.econforeverybody.com/experiments/fiddling-with-asi/), `site/experiments/fiddling-with-asi/`): the Jones / Aghion–Jones–Jones research model with an AI feedback loop, as fitted by Garicano and Imas, with dials, a map of φ and ψ, and stories to try. Its default calibration uses Garicano and Imas’s before-and-after R&D spending comparison in appendix F8, with λ = 1. The engine is a closed-form solution in `loop.js`, tested against numerical integration in `tests/fiddling.test.js`.
 
+The menus also link to **Will AI keep speeding up, or settle down?** ([live](https://lfe.econforeverybody.com/experiments/will-ai-keep-speeding-up/)). Its code is in [its own repository](https://github.com/ashishefe/lfe-pace-of-ai-progress), so that link leads nowhere in a local copy of this one.
+
 To run them locally, open `http://localhost:8000/experiments/intelligence-explosion/` or `.../spending-puzzle/` or `.../fiddling-with-asi/` after the command below.
 
 ## Run locally
