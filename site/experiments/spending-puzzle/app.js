@@ -25,7 +25,11 @@ function render(){
  $('kitchen-summary').textContent=`Budget ${kitchen.budget.toFixed(2)} times, prices ${kitchen.price.toFixed(2)} times, ingredients bought ${kitchen.ingredients.toFixed(2)} times, cooks' skill ${kitchen.skill.toFixed(2)} times, meals ${kitchen.meals.toFixed(2)} times.`;
  for(const [key,value] of Object.entries(kitchen)) { $('kitchen-'+key+'-value').textContent=value.toFixed(2)+'×'; $('kitchen-'+key+'-bar').style.width=(value/3*100)+'%'; }
 }
-function saveState(){params.delete('p2');params.set('p1',selected[0]+1);params.set('p3',selected[2]);history.replaceState(null,'',location.pathname+'?'+params.toString()+location.hash);render()}
+// Each change of address counts as a page view, so wait until the reader pauses.
+let addressTimer=null;
+function writeAddress(){clearTimeout(addressTimer);addressTimer=null;params.delete('p2');params.set('p1',selected[0]+1);params.set('p3',selected[2]);history.replaceState(null,'',location.pathname+'?'+params.toString()+location.hash)}
+function saveState(){render();clearTimeout(addressTimer);addressTimer=setTimeout(writeAddress,800)}
+window.addEventListener('pagehide',()=>{if(addressTimer)writeAddress()});
 document.querySelectorAll('.controls input[name]').forEach(el=>el.addEventListener('change',()=>{selected[Number(el.name.slice(-1))-1]=Number(el.value);saveState()}));
 $('kitchen-slider').addEventListener('input',e=>{selected[2]=Number(e.target.value);saveState()});
 const guess=$('guess'), saved=$('saved-guess');try{localStorage.setItem('spending-puzzle-probe','1');localStorage.removeItem('spending-puzzle-probe');$('privacy').textContent='Saved only in this browser. This page does not send it anywhere.';guess.value=localStorage.getItem('spending-puzzle-guess')||''}catch(_){$('privacy').textContent='Your guess is not saved. This page does not send it anywhere.'}function sync(){saved.textContent=guess.value;$('guess-return').hidden=!guess.value.trim();try{localStorage.setItem('spending-puzzle-guess',guess.value)}catch(_){$('privacy').textContent='Your guess is not saved. This page does not send it anywhere.'}}guess.addEventListener('input',sync);sync();render();

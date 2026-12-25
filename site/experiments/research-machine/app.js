@@ -256,11 +256,22 @@
     const points=path.map(q=>({x:q.t,y:q.L_needed}));
     chart('chart-time',points,ref.map(q=>({x:q.t,y:q.L_needed})),{title:'Labour needed to hold the target pace',logY:true,wall:last.status==='wall',summary:`Target ${times(p.X)}. At year 0: ${path[0].status==='ok'?timeTimes(path[0].L_needed):inverseText(path[0],true).replace(/\.$/,'')}. ${pathText(walk)}. Labour uses a logarithmic axis. Muted dashes hold θ = 0.${p.h<1?" This path counts AI's part only.":""}${path.some(q=>q.G_actual>q.G_required+1e-12)?" With no labour, the lab keeps the faster growth.":""}`});
   }
+  // Each change of address counts as a page view, so wait until the dial stops moving.
+  let addressTimer=null, started=false;
+  function writeAddress() {
+    clearTimeout(addressTimer);addressTimer=null;
+    if(settingsURL()!==location.pathname+location.search+location.hash) history.replaceState(null,'',settingsURL());
+  }
+  function saveAddress() {
+    if(!started) {started=true;writeAddress();return;}
+    clearTimeout(addressTimer);addressTimer=setTimeout(writeAddress,800);
+  }
+  window.addEventListener('pagehide',()=>{if(addressTimer)writeAddress();});
   function update() {
     const d=M.forward(p), r=M.inverse(p);
     $('beta-warning').hidden=p.beta<=1;
     $('sigma-warning').hidden=p.sigma<=1;
-    history.replaceState(null,'',settingsURL());
+    saveAddress();
     const paths=new Map(), pathFor=state=>{const key=JSON.stringify(state);if(!paths.has(key))paths.set(key,M.walkTimePath(state));return paths.get(key);};
     const walk=pathFor(p);
     H.setState(p,walk);

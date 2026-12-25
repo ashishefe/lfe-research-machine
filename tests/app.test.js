@@ -1022,6 +1022,7 @@ test('training-compute definition is exact in symbols, popover and static fallba
 
  test('settings round trip, number boxes and extrapolation warning',()=>{
  const a=boot(); a.input('beta',1.28); a.input('A',.8); a.input('sigma',2);
+ a.window.listeners.pagehide(); // The address is saved once the reader pauses, or on leaving.
  const b=boot(false,false,false,'',a.location.search);
  for(const [key,value] of Object.entries(a.window.ResearchMachineApp.snapshot().settings)) assert.ok(Math.abs(b.window.ResearchMachineApp.snapshot().settings[key]-value)<1e-9,key);
  assert.equal(b.nodes.get('beta-warning').hidden,false); assert.equal(b.nodes.get('sigma-warning').hidden,false);
